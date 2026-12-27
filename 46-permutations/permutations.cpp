@@ -1,21 +1,38 @@
 class Solution {
 public:
-    void getper(vector<int>&nums,int idx,vector<vector<int>>&ans){
-        if(idx==nums.size()){
+    void helper(vector<int>&nums,int i,int j,vector<vector<int>>&ans){
+
+        //Base Case Start
+        if(i==nums.size()){
             ans.push_back(nums);
             return;
         }
-        for(int i=idx;i<nums.size();i++){
-            swap(nums[idx],nums[i]);
-            getper(nums,idx+1,ans);
-            swap(nums[idx],nums[i]);
+        if (j == nums.size()) {
+            
+            return; 
         }
+        //Base Case End
+
+        //Recursion Logic Start
+        swap(nums[i],nums[j]);
+        helper(nums,i+1,i+1,ans);
+        //Recursion Logic End
+
+        //Backtracing Logic Start 
+        swap(nums[i],nums[j]);
+        //Backtracking Logic End
+
+        //Furthur Recursion Start
+        helper(nums,i,j+1,ans);
+        // Furthur Recursion End
+        
+       
     }
     vector<vector<int>> permute(vector<int>& nums) {
+       
         vector<vector<int>>ans;
-        getper(nums,0,ans);
-        return ans;
-
+        helper(nums,0,0,ans);
         
+        return ans;
     }
 };
